@@ -1,61 +1,105 @@
-# Thyroid ML Review — Baseline Experiment
+Thyroid ML Review — Baseline Experiment
 
-This repository contains the machine-learning experiment used in the review paper 
-“Machine Learning for Thyroid Prediction”.
+This repository contains the reproducible baseline experiment presented in the conference paper:
 
-The experiment includes:
-- A reproducible Jupyter Notebook
-- XGBoost + SMOTE (CPU-only)
-- 3-fold stratified cross validation
-- Final accuracy results (CSV)
+“Machine Learning Techniques for Thyroid Disorder Classification: A Detailed Experimental Review of Algorithms, Datasets, and Performance Metrics”
 
----
+The experiment implements a standardized preprocessing pipeline and evaluates an XGBoost classifier under controlled cross-validation for thyroid disorder classification.
 
-## Files in this Repository
+Experimental Setup
 
-### ✔ Mini Experiment.ipynb  
-Contains the full end-to-end pipeline:
-- Data preprocessing  
-- Class merging (<10 samples)  
-- SMOTE  
-- XGBoost training  
-- 3-fold CV  
-- Confusion matrix, ROC, feature importance  
+Model: XGBoost (CPU-only)
 
-### ✔ cpu_experiment_results_v3.csv  
-Fold-wise accuracy and mean accuracy from the experiment.
+Oversampling: SMOTE (applied within training folds)
 
----
+Validation: 3-fold Stratified Cross-Validation
 
-## How to Run
+Random Seed: 42
 
-Install Python packages:
+Framework: scikit-learn + imbalanced-learn
+
+Hardware: CPU-only implementation (no GPU acceleration)
+
+Final Performance Metrics
+
+Mean Accuracy: 98.61%
+
+Std Deviation (Accuracy): 0.00166
+
+Mean Macro-F1: 0.690
+
+Std Deviation (Macro-F1): 0.010
+
+Macro-Average AUC: 0.99
+
+These results demonstrate strong overall predictive capability while highlighting minority-class sensitivity limitations due to severe dataset imbalance.
+
+Repository Contents
+Mini Experiment.ipynb
+
+Complete end-to-end pipeline:
+
+Data cleaning and preprocessing
+
+Rare-class merging (<10 samples)
+
+Label encoding
+
+SMOTE balancing
+
+XGBoost training
+
+3-fold stratified CV
+
+Confusion matrix
+
+Macro-average ROC curve
+
+Feature importance visualization
+
+cpu_experiment_results_v3.csv
+
+Fold-wise accuracy results and summary statistics.
+
+How to Reproduce
+1. Install dependencies
 
 pip install xgboost imbalanced-learn scikit-learn pandas numpy matplotlib seaborn
 
-arduino
-Copy code
+2. Download Dataset
 
-Then open the notebook:
+Public thyroid dataset (UCI ALLREP):
+
+https://archive.ics.uci.edu/ml/datasets/thyroid+disease
+
+Place the cleaned dataset file:
+
+thyroid_cleaned.csv
+
+in the project directory.
+
+3. Run Notebook
+
+Open:
 
 Mini Experiment.ipynb
 
-yaml
-Copy code
+Run all cells to reproduce results.
 
-Run all cells to reproduce the results.
+Reproducibility Notes
 
----
+All experiments use random_state = 42
 
-## Dataset
+SMOTE is applied only to training folds
 
-This uses the public thyroid dataset from UCI/ALLREP.
+Evaluation metrics are computed on untouched validation folds
 
-Dataset URL:
-https://archive.ics.uci.edu/ml/datasets/thyroid+disease
+Macro-F1 is reported to account for class imbalance
 
----
+Citation
 
-## License
+If you use this repository for academic purposes, please cite the associated conference publication.
 
-You may use and reference this experiment for academic purposes.
+License
+
+This repository is provided for academic and research use.
